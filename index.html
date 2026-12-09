@@ -279,18 +279,49 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-badge-logo">GALCOV</div>
-        <div>
-          <div class="brand-title">Assistente Catalogo</div>
-          <div class="brand-sub">Soluzioni per il cleaning professionale</div>
-        </div>
-      </div>
-      <div class="tag">AI CATALOGO</div>
-    </div>
-  </header>
+  <style>
+  header {
+    background: #ffffff;
+    border-bottom: 3px solid #004b87;
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #003360;
+    text-align: right;
+  }
+</style>
+
+<header>
+  <div class="header-inner">
+    <img src="./logo-galcov.png" alt="Logo Galcov" class="header-logo" />
+    <h1 class="header-title">Assistente virtuale GALCOV</h1>
+  </div>
+</header>
 
   <main id="output">
     <div class="card">
