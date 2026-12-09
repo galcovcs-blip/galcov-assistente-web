@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Assistente Catalogo Galcov</title>
+  <title>Assistente virtuale GALCOV</title>
   <style>
     :root {
       --galcov-blue: #004b87;
@@ -29,7 +29,7 @@
     header {
       background: var(--card);
       border-bottom: 3px solid var(--galcov-blue);
-      padding: 14px 20px;
+      padding: 12px 20px;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -42,38 +42,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .header-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
     }
 
-    .brand-badge-logo {
-      <img src="./logo_galcov.png" alt="Galcov" style="height:36px; width:auto;" />
-    }
-
-    .brand-title {
-      font-size: 17px;
+    .header-title {
+      margin: 0;
+      font-size: 18px;
       font-weight: 700;
       color: var(--galcov-blue-dark);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .tag {
-      background: var(--galcov-soft);
-      color: var(--galcov-blue-dark);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      text-align: right;
     }
 
     main {
@@ -276,52 +261,24 @@
       opacity: 0.55;
       cursor: not-allowed;
     }
+
+    @media (max-width: 520px) {
+      .header-logo {
+        height: 32px;
+      }
+      .header-title {
+        font-size: 15px;
+      }
+    }
   </style>
 </head>
 <body>
-  <style>
-  header {
-    background: #ffffff;
-    border-bottom: 3px solid #004b87;
-    padding: 12px 20px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  }
-
-  .header-inner {
-    max-width: 900px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .header-logo {
-    height: 40px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-  }
-
-  .header-title {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 700;
-    color: #003360;
-    text-align: right;
-  }
-</style>
-
-<header>
-  <div class="header-inner">
-    <img src="./logo_galcov.png" alt="Logo Galcov" class="header-logo" />
-    <h1 class="header-title">Assistente virtuale GALCOV</h1>
-  </div>
-</header>
+  <header>
+    <div class="header-inner">
+      <img src="./logo_galcov.png" alt="Logo Galcov" class="header-logo" />
+      <h1 class="header-title">Assistente virtuale GALCOV</h1>
+    </div>
+  </header>
 
   <main id="output">
     <div class="card">
