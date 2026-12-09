@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistente Catalogo Galcov</title>
+  <style>
+    :root {
+      --galcov-blue: #004b87;
+      --galcov-blue-dark: #003360;
+      --galcov-soft: #e6f0f8;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #101820;
+      --muted: #475569;
+      --border: #dce7f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 3px solid var(--galcov-blue);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge-logo {
+      <img src="./logo-galcov.png" alt="Galcov" style="height:36px; width:auto;" />
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--galcov-blue-dark);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: var(--galcov-soft);
+      color: var(--galcov-blue-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 20px auto 110px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: var(--galcov-soft);
+      color: var(--galcov-blue-dark);
+      border: 1px solid #c5dcf0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: #d5e7f6;
+    }
+
+    .answer-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--galcov-blue);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      white-space: pre-line;
+      font-size: 15px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .product-img-box {
+      width: 72px;
+      height: 72px;
+      background: var(--bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .product-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .sku-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--galcov-blue);
+    }
+
+    .match-badge {
+      background: var(--galcov-soft);
+      color: var(--galcov-blue-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 3px;
+    }
+
+    .product-pack {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--galcov-blue);
+      color: #fff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--galcov-blue);
+      color: var(--galcov-blue-dark);
+      background: #fff;
+    }
+
+    .status-error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .composer-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    form.composer {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--galcov-blue);
+    }
+
+    button.send-btn {
+      background: var(--galcov-blue);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.send-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge-logo">GALCOV</div>
+        <div>
+          <div class="brand-title">Assistente Catalogo</div>
+          <div class="brand-sub">Soluzioni per il cleaning professionale</div>
+        </div>
+      </div>
+      <div class="tag">AI CATALOGO</div>
+    </div>
+  </header>
+
+  <main id="output">
+    <div class="card">
+      <strong>Benvenuto nell'assistente del catalogo Galcov</strong>
+      <p style="margin: 6px 0 0; color: var(--muted);">
+        Chiedi informazioni su prodotti, codici SKU, diluizioni, pH, confezioni o schede tecniche PDF.
+      </p>
+      <div class="chips">
+        <button type="button" class="chip" data-q="Detergente per bagno e diluizione">Detergente bagno</button>
+        <button type="button" class="chip" data-q="Carrello pulizia professionale">Carrello pulizia</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="composer-wrap">
+    <form class="composer" id="askForm">
+      <input
+        type="text"
+        id="questionInput"
+        placeholder="Scrivi una domanda o un codice SKU..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="send-btn" id="sendBtn">Invia</button>
+    </form>
+  </div>
+
+  <script>
+    const API_URL = "https://catalogo-icw3.onrender.com/ask";
+    const output = document.getElementById("output");
+    const form = document.getElementById("askForm");
+    const input = document.getElementById("questionInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderLoading() {
+      output.innerHTML = `
+        <div class="card">
+          <strong>Consulto il catalogo Galcov...</strong>
+          <p style="margin: 6px 0 0; color: var(--muted); font-size: 13px;">
+            Se il servizio gratuito su Render era in pausa, il primo avvio può richiedere anche 30–60 secondi.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderError(message) {
+      output.innerHTML = `
+        <div class="card status-error">
+          <strong>Errore</strong>
+          <p style="margin: 6px 0 0;">${escapeHtml(message)}</p>
+        </div>
+      `;
+    }
+
+    function renderResult(data) {
+      const risposta = (data && data.risposta) ? String(data.risposta).trim() : "Nessuna risposta ricevuta.";
+      const prodotti = Array.isArray(data && data.prodotti) ? data.prodotti : [];
+
+      let html = `
+        <div class="card">
+          <div class="answer-label">RISPOSTA ASSISTENTE</div>
+          <div class="answer-text">${escapeHtml(risposta)}</div>
+        </div>
+      `;
+
+      if (prodotti.length > 0) {
+        html += `<div style="font-weight:700; color: var(--galcov-blue-dark);">Prodotti correlati (${prodotti.length})</div>`;
+        html += `<div class="products-grid">`;
+
+        for (const p of prodotti) {
+          const sku = escapeHtml(p.sku || "-");
+          const nome = escapeHtml(p.nome || "Prodotto");
+          const confezione = escapeHtml(p.confezione || "");
+          const immagine = (p.immagine || "").trim();
+          const url = (p.url || "").trim();
+          const pdfs = Array.isArray(p.pdf_urls) ? p.pdf_urls.filter(Boolean).slice(0, 2) : [];
+
+          html += `<div class="product-card"><div class="product-top">`;
+          if (immagine) {
+            html += `
+              <div class="product-img-box">
+                <img src="${escapeHtml(immagine)}" alt="${nome}" loading="lazy" />
+              </div>
+            `;
+          }
+          html += `
+            <div style="min-width: 0; flex: 1;">
+              <div class="sku-row">
+                <span>SKU: ${sku}</span>
+                ${p.match_sku ? `<span class="match-badge">MATCH SKU</span>` : ""}
+              </div>
+              <div class="product-name">${nome}</div>
+              ${confezione ? `<div class="product-pack">${confezione}</div>` : ""}
+            </div>
+          </div>`;
+
+          if (url || pdfs.length > 0) {
+            html += `<div class="actions">`;
+            if (url) {
+              html += `<a class="btn-link btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Scheda</a>`;
+            }
+            pdfs.forEach((pdfUrl, idx) => {
+              const label = pdfs.length === 1 ? "PDF" : `PDF ${idx + 1}`;
+              html += `<a class="btn-link btn-outline" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+            });
+            html += `</div>`;
+          }
+
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+      }
+
+      output.innerHTML = html;
+    }
+
+    async function askQuestion(query) {
+      const q = query.trim();
+      if (!q) return;
+
+      input.value = q;
+      input.disabled = true;
+      sendBtn.disabled = true;
+      renderLoading();
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ domanda: q, top_k: 6 })
+        });
+
+        const rawText = await res.text();
+        if (!res.ok) {
+          throw new Error(`Errore server (${res.status}): ${rawText}`);
+        }
+
+        const jsonData = JSON.parse(rawText);
+        renderResult(jsonData);
+      } catch (err) {
+        renderError(err && err.message ? err.message : "Errore durante la comunicazione con il server.");
+      } finally {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      askQuestion(input.value);
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        askQuestion(chip.getAttribute("data-q") || "");
+      });
+    });
+  </script>
+</body>
+</html>
